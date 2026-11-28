@@ -8,7 +8,7 @@ interface PageMeta {
   robots?: string;
 }
 
-const SITE_URL = "https://www.ganeshcompany.com";
+const SITE_URL = "https://www.gapalveandcompany.com";
 const DEFAULT_IMAGE = "/images/hero/road-construction.webp";
 
 function setMeta(selector: string, attribute: "name" | "property", key: string, content: string) {

@@ -16,7 +16,7 @@ export const company = {
   email: "gapalveandcompany@gmail.com",
   address: officeAddress,
   businessHours: "Mon – Sat: 9:00 AM – 6:30 PM",
-  website: "https://www.ganeshcompany.com",
+  website: "https://www.gapalveandcompany.com/",
   social: {
     facebook: "#",
     instagram: "#",
