@@ -29,13 +29,14 @@ export const projectCategories = [
   { label: "Buildings & Towers", slug: "buildings" },
   { label: "Water & Utilities", slug: "water" },
   { label: "Solar & Clean Energy", slug: "solar" },
+  { label: "Land Development", slug: "land" },
 ];
 
 export const projects: Project[] = [
   {
     id: "national-highway-expansion",
     title: "Arterial Highway 4-Lane Expansion Corridor",
-    location: "State Highway Corridor, Maharashtra",
+    location: "Pune, Maharashtra",
     category: "Highways & Roads",
     categorySlug: "roads",
     year: "2024",
@@ -67,7 +68,7 @@ export const projects: Project[] = [
   {
     id: "potable-water-transmission",
     title: "Regional Bulk Water Supply & Reservoir Network",
-    location: "Western Municipal Sector, Maharashtra",
+    location: "Baramati, Pune District, Maharashtra",
     category: "Water & Utilities",
     categorySlug: "water",
     year: "2024",
@@ -99,7 +100,7 @@ export const projects: Project[] = [
   {
     id: "rural-well-development",
     title: "Rural Well Construction & Water Resource Development",
-    location: "Karjat Taluka, Ahilyanagar District, Maharashtra",
+    location: "Karjat, Ahilyanagar District, Maharashtra",
     category: "Water & Utilities",
     categorySlug: "water",
     year: "2023",
@@ -128,34 +129,124 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "river-bridge-substructure",
-    title: "Prestressed Concrete River Bridge & Approaches",
-    location: "River Crossing, Maharashtra",
+    id: "rcc-road-over-bridge",
+    title: "RCC Road Over Bridge & Approach Works",
+    location: "Pune, Maharashtra",
     category: "Civil & Infrastructure",
     categorySlug: "civil",
-    year: "2023",
+    year: "2024",
     shortDescription:
-      "320-meter prestressed concrete bridge with deep bored pile foundations and 1.8 km elevated approach roads.",
+      "Reinforced concrete road over bridge with pile foundations, abutments and approach embankments for uninterrupted traffic movement.",
     overview:
-      "Critical cross-river connectivity bridge engineered to withstand high flood discharges. Required heavy bored cast-in-situ piling into bedrock, massive RCC pier caps, precast prestressed concrete girders, elastomeric bearing placement, and reinforced earth (RE) approach walls.",
+      "A grade-separated road over bridge executed to remove a busy railway-level crossing and improve corridor safety. Works included bored pile foundations, RCC abutments and pier caps, precast deck girders, bearing installations, retaining walls and approach road paving with drainage and crash barriers.",
     scope: [
-      "Bored cast-in-situ concrete piles through riverbed hard strata",
-      "RCC piers, abutments & seismic-restrained pier caps",
-      "Precast prestressed concrete girder launching with crawler cranes",
-      "Reinforced earth (RE) wall embankments on both approaches",
-      "High-tensile crash barriers, drainage spouts & wear course paving",
+      "Bored pile foundations and pile cap construction",
+      "RCC abutments, piers and deck girder erection",
+      "Bearing, expansion joint and wearing coat installation",
+      "Approach embankments with RET retaining walls",
+      "Crash barriers, road markings and drainage works",
     ],
-    status: "Completed & Commissioned",
+    status: "Completed & Handed Over",
     coverImage: "/images/hero/bridge-construction.jpg",
     gallery: [
       "/images/hero/bridge-construction.jpg",
       "/images/hero/tower-cranes.jpg",
+      "/images/hero/construction.jpg",
+    ],
+    featured: true,
+    metrics: [
+      { label: "Structure", value: "RCC Road Over Bridge" },
+      { label: "Approach Works", value: "1.2 Kilometers" },
+      { label: "Execution Time", value: "12 Months" },
+    ],
+  },
+  {
+    id: "solar-power-farm",
+    title: "Ground-Mounted Solar Power Farm",
+    location: "Ahilyanagar, Maharashtra",
+    category: "Solar & Clean Energy",
+    categorySlug: "solar",
+    year: "2024",
+    shortDescription:
+      "Ground-mounted photovoltaic solar farm with module mounting structures, inverters and grid connectivity.",
+    overview:
+      "A clean-energy installation developed on prepared land to supply reliable daytime power to nearby community and irrigation loads. The scope covered site grading, pile-driven module mounting structures, PV module installation, inverter and transformer rooms, earthing, cabling and grid interconnection.",
+    scope: [
+      "Site survey, grading and boundary development",
+      "Hot-dip galvanized module mounting structures",
+      "PV module mounting, cabling and string testing",
+      "Inverter, transformer and control room installation",
+      "Earthing, lightning protection and grid connection",
+    ],
+    status: "Commissioned & Operational",
+    coverImage: "/images/hero/solar-farm.jpg",
+    gallery: [
+      "/images/hero/solar-farm.jpg",
+      "/images/hero/land-development.jpg",
+    ],
+    featured: true,
+    metrics: [
+      { label: "Plant Type", value: "Ground-Mounted PV" },
+      { label: "Commissioned", value: "2024" },
+      { label: "Connectivity", value: "Grid-Tied" },
+    ],
+  },
+  {
+    id: "industrial-land-development",
+    title: "Industrial Land Development & Site Grading",
+    location: "Satara, Maharashtra",
+    category: "Land Development",
+    categorySlug: "land",
+    year: "2023",
+    shortDescription:
+      "Large-scale land leveling, earthwork, internal roads and drainage for industrial plot development.",
+    overview:
+      "A greenfield land development package converting uneven terrain into serviced, plot-ready land. Works included surveying and setting out, cutting and filling with controlled compaction, internal asphalt roads, storm-water drainage, boundary walls and water and power infrastructure corridors.",
+    scope: [
+      "Topographic survey, setting out and site clearance",
+      "Cut-and-fill earthwork with layered compaction",
+      "Internal road network and storm-water drains",
+      "Boundary wall, fence and site entry works",
+      "Water supply and utility trenching support",
+    ],
+    status: "Successfully Completed",
+    coverImage: "/images/hero/land-development.jpg",
+    gallery: [
+      "/images/hero/land-development.jpg",
+      "/images/hero/jcb-earthmoving.jpg",
+      "/images/hero/construction.jpg",
     ],
     featured: false,
     metrics: [
-      { label: "Span Length", value: "320 Meters" },
-      { label: "Deep Piles", value: "48 Large-Diameter" },
-      { label: "Approach Roads", value: "1.8 Kilometers" },
+      { label: "Developed Area", value: "45 Acres" },
+      { label: "Earthwork", value: "2.1 Lakh Cu.m." },
+      { label: "Execution Time", value: "10 Months" },
     ],
+  },
+  {
+    id: "local-road-improvement",
+    title: "Local Road Improvement Works",
+    location: "Nashik, Maharashtra",
+    category: "Highways & Roads",
+    categorySlug: "roads",
+    year: "2024",
+    shortDescription:
+      "Completed road surfacing, shoulder repairs and drainage improvements for local access roads.",
+    overview:
+      "Local road improvement works focused on repairing road surfaces and upgrading roadside drainage to support safer, more dependable access for nearby communities.",
+    scope: [
+      "Road surface repairs and resurfacing",
+      "Road shoulder grading",
+      "Roadside drainage improvements",
+      "Final finishing and site clean-up",
+    ],
+    status: "Successfully Completed",
+    coverImage: "/images/hero/road-construction.jpg",
+    gallery: [
+      "/images/hero/road-construction.jpg",
+      "/images/hero/highway.jpg",
+      "/images/hero/jcb-earthmoving.jpg",
+    ],
+    featured: false,
   },
 ];

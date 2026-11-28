@@ -35,6 +35,7 @@ const projectMenu = [
   { label: "Buildings & Towers", slug: "buildings" },
   { label: "Water & Utilities", slug: "water" },
   { label: "Solar & Clean Energy", slug: "solar" },
+  { label: "Land Development", slug: "land" },
 ];
 
 export default function HomeHeader() {

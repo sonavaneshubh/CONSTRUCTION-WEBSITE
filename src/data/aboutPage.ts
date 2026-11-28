@@ -11,7 +11,7 @@ export const aboutPageContent = {
     name: "Gahininath Ajinath Palve",
     designation: "Founder & Proprietor",
     company: "G.A. Palve & Company",
-    image: "/images/about/founderimg.jpeg",
+    image: "/images/about/new photo.png",
     imageAlt: "Gahininath A. Palve, Founder and Proprietor of G.A. Palve & Company",
     biography:
       "Gahininath Ajinath Palve is the proprietor of G.A. Palve & Company. The firm is registered under GST as M/S G.A. Palve and Company and is a PWD Class IV civil contractor with work capacity up to ₹150 lakhs.",

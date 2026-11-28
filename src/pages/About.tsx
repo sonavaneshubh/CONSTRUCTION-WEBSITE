@@ -5,7 +5,6 @@ import CTASection from "../components/CTASection";
 import PageIntro from "../components/PageIntro";
 import { aboutPageContent } from "../data/aboutPage";
 import {
-  CertificationsSection,
   CoreValuesSection,
   EstablishmentSection,
   FounderSection,
@@ -18,7 +17,7 @@ export default function About() {
   usePageMeta({
     title: "About Us",
     description:
-      "Learn about G A Palve and Company: our story, founding values, certifications and approach to responsible civil infrastructure delivery in Maharashtra.",
+      "Learn about G A Palve and Company: our story, founding values and approach to responsible civil infrastructure delivery in Maharashtra.",
     path: "/about",
   });
 
@@ -79,7 +78,6 @@ export default function About() {
       <EstablishmentSection />
       <VisionMissionSection />
       <CoreValuesSection />
-      <CertificationsSection />
       <WhyChooseUsSection />
 
       <CTASection
