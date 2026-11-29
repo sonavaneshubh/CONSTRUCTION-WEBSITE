@@ -64,7 +64,7 @@ const slides: HeroSlide[] = [
 ];
 
 const trustItems = [
-  { label: "ISO 9001:2015 Standards", icon: ShieldCheck },
+  { label: "UDYAM-MH-01-0152638", icon: ShieldCheck },
   { label: "PWD Registered Contractor", icon: Award },
 ];
 
@@ -103,12 +103,11 @@ function SnapshotCount({ target, suffix }: { target: number; suffix: string }) {
     let frame = 0;
     const timeout = window.setTimeout(() => {
       const startTime = performance.now();
-      const duration = 1200;
+      const duration = 3000;
 
       const update = (now: number) => {
         const progress = Math.min((now - startTime) / duration, 1);
-        const easedProgress = 1 - Math.pow(1 - progress, 3);
-        setCount(Math.round(target * easedProgress));
+        setCount(Math.round(target * progress));
 
         if (progress < 1) frame = requestAnimationFrame(update);
       };
