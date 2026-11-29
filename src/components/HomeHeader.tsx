@@ -139,7 +139,7 @@ export default function HomeHeader() {
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-[#EAE6DC] sm:h-10 sm:w-10 lg:h-11 lg:w-11">
                   <img
                     src={HOME_LOGO_SRC}
-                    alt=""
+                    alt="G.A. Palve & Company logo"
                     className="h-full w-full max-w-[10rem] object-contain"
                     onError={() => setLogoFailed(true)}
                   />

@@ -153,7 +153,7 @@ export default function Footer() {
             </h2>
             <Link to="/" className="flex items-center gap-2.5" aria-label={`${company.name} Home`}>
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white p-1.5 shadow-sm ring-1 ring-white/20">
-                <img src={HOME_LOGO_SRC} alt="" className="h-full w-full object-contain" />
+                <img src={HOME_LOGO_SRC} alt="G.A. Palve & Company brand mark" className="h-full w-full object-contain" />
               </span>
               <span className="min-w-0">
                 <span className="block truncate font-heading text-lg font-extrabold uppercase leading-[1.2] tracking-[-0.03em] text-white">
