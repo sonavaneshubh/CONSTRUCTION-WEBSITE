@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowUp,
@@ -8,10 +8,13 @@ import {
   Clock,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   UsersRound,
+  X,
 } from "lucide-react";
 import { company } from "../data/company";
+import { developerContact } from "../data/developerContact";
 
 const HOME_LOGO_SRC = "/images/Logo/logo.jpeg";
 
@@ -45,6 +48,35 @@ const currentYear = new Date().getFullYear();
 
 export default function Footer() {
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [developerContactOpen, setDeveloperContactOpen] = useState(false);
+  const developerPopoverRef = useRef<HTMLDivElement>(null);
+  const developerConnectButtonRef = useRef<HTMLButtonElement>(null);
+  const developerCloseButtonRef = useRef<HTMLButtonElement>(null);
+
+  const developerContactOptions = [
+    {
+      label: "Email",
+      detail: developerContact.email,
+      href: developerContact.email ? `mailto:${developerContact.email}` : "",
+      icon: Mail,
+    },
+    {
+      label: "Phone",
+      detail: developerContact.phone,
+      href: developerContact.phone
+        ? `tel:${developerContact.phone.replace(/[^\d+]/g, "")}`
+        : "",
+      icon: Phone,
+    },
+    {
+      label: "WhatsApp",
+      detail: developerContact.phone,
+      href: developerContact.whatsapp
+        ? `https://wa.me/${developerContact.whatsapp.replace(/\D/g, "")}`
+        : "",
+      icon: MessageCircle,
+    },
+  ];
 
   useEffect(() => {
     let frame = 0;
@@ -68,6 +100,30 @@ export default function Footer() {
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
+
+  useEffect(() => {
+    if (!developerContactOpen) return;
+
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (!developerPopoverRef.current?.contains(event.target as Node)) {
+        setDeveloperContactOpen(false);
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setDeveloperContactOpen(false);
+        developerConnectButtonRef.current?.focus();
+      }
+    };
+
+    developerCloseButtonRef.current?.focus();
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [developerContactOpen]);
 
   const scrollToTop = () => {
     const prefersReducedMotion =
@@ -234,16 +290,91 @@ export default function Footer() {
           </button>
         </div>
 
-        <div className="flex flex-col gap-1 pt-1 text-xs leading-tight text-[#C4C1B8] sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-          <p>© {currentYear} {company.name}. All rights reserved.</p>
-          <nav className="flex flex-wrap items-center gap-x-3 gap-y-1" aria-label="Legal navigation">
+        <div className="grid grid-cols-1 justify-items-center gap-1 px-1 py-2 text-center text-xs leading-tight text-[#C4C1B8] sm:px-2 md:grid-cols-[1fr_auto_1fr] md:justify-items-stretch md:text-left">
+          <p className="md:justify-self-start">
+            © {currentYear} {company.name}. All rights reserved.
+          </p>
+          <div
+            ref={developerPopoverRef}
+            className="relative flex w-full justify-center md:w-fit md:justify-self-center"
+          >
+            <div
+              id="developer-contact-popover"
+              role="dialog"
+              aria-modal="false"
+              aria-label="Ossumx contact options"
+              aria-hidden={!developerContactOpen}
+              inert={!developerContactOpen}
+              className={`absolute bottom-full left-1/2 z-30 mb-2 w-[min(17rem,calc(100vw-2rem))] -translate-x-1/2 rounded-xl border border-white/15 bg-[#303A33] p-3 text-left text-[#E8E5DC] shadow-[0_12px_30px_rgba(0,0,0,0.3)] ${
+                developerContactOpen
+                  ? "visible"
+                  : "pointer-events-none invisible"
+              }`}
+            >
+              <div className="flex justify-end">
+                <button
+                  ref={developerCloseButtonRef}
+                  type="button"
+                  onClick={() => setDeveloperContactOpen(false)}
+                  className="grid h-9 w-9 place-items-center rounded-full text-white/70 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD166]"
+                  aria-label="Close Ossumx contact options"
+                >
+                  <X size={16} aria-hidden="true" />
+                </button>
+              </div>
+              <ul className="grid gap-1">
+                {developerContactOptions.map(({ label, detail, href, icon: Icon }) => (
+                  <li key={label}>
+                    {href ? (
+                      <a
+                        href={href}
+                        target={label === "WhatsApp" ? "_blank" : undefined}
+                        rel={label === "WhatsApp" ? "noopener noreferrer" : undefined}
+                        className="flex min-h-10 min-w-0 items-center gap-2 rounded-lg px-2 text-xs text-[#E8E5DC] hover:bg-white/10 hover:text-[#FFD166] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FFD166]"
+                      >
+                        <Icon size={16} aria-hidden="true" />
+                        <span className="min-w-0">
+                          <span className="mr-2">{label}</span>
+                          <span className="break-all text-[#C4C1B8]">{detail}</span>
+                        </span>
+                      </a>
+                    ) : (
+                      <span
+                        aria-disabled="true"
+                        className="flex min-h-10 items-center gap-2 rounded-lg px-2 text-xs text-[#E8E5DC]/55"
+                      >
+                        <Icon size={16} aria-hidden="true" />
+                        {label}
+                        <span className="ml-auto text-[10px]">Not configured</span>
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <button
+              ref={developerConnectButtonRef}
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={developerContactOpen}
+              aria-controls="developer-contact-popover"
+              onClick={() => setDeveloperContactOpen((open) => !open)}
+              className="min-h-9 rounded-sm px-2 text-[10px] leading-5 text-[#C4C1B8]/75 transition-colors hover:text-[#FFD166] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD166]"
+            >
+              Built by Ossumx Technology
+            </button>
+          </div>
+          <nav
+            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 md:justify-self-end md:justify-end"
+            aria-label="Legal navigation"
+          >
             <Link to="/privacy-policy" className="relative inline-flex min-h-5 items-center leading-tight transition-colors hover:text-[#FFD166] after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']">
               Privacy Policy
             </Link>
             <span className="text-white/35" aria-hidden="true">
               |
             </span>
-              <Link to="/terms-conditions" className="relative inline-flex min-h-5 items-center leading-tight transition-colors hover:text-[#FFD166] after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']">
+            <Link to="/terms-conditions" className="relative inline-flex min-h-5 items-center leading-tight transition-colors hover:text-[#FFD166] after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']">
               Terms &amp; Conditions
             </Link>
           </nav>
