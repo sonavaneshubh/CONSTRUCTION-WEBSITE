@@ -34,12 +34,6 @@ const projectTypes = [
   "Other Infrastructure Inquiry",
 ];
 
-const contactFormEndpoint =
-  (import.meta.env.VITE_CONTACT_FORM_ENDPOINT as string | undefined)?.trim() ||
-  `https://formsubmit.co/ajax/${company.email}`;
-const web3formsAccessKey =
-  (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined)?.trim();
-
 const labelClass =
   "contact-label mb-2 block font-bold uppercase tracking-wider text-[#4A4F55]";
 const controlClass =
@@ -100,67 +94,14 @@ export default function ContactForm() {
     inquirySummary
   )}`;
 
-  const sendInquiry = async () => {
-    if (contactFormEndpoint.includes("web3forms.com") && !web3formsAccessKey) {
-      setSubmitError("Add VITE_WEB3FORMS_ACCESS_KEY to enable Web3Forms email delivery.");
-      setSubmitState("error");
-      return;
-    }
-
-    setSubmitState("sending");
-    setSubmitError("");
-
-    try {
-      const subject = `New inquiry from ${data.name}`;
-      const response = await fetch(contactFormEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: web3formsAccessKey || undefined,
-          _subject: subject,
-          _template: "table",
-          _replyto: data.email,
-          _honey: honeypotRef.current?.value ?? "",
-          Name: data.name,
-          Phone: data.phone,
-          Email: data.email,
-          "Project Name": data.projectType || "Not specified",
-          Location: data.location || "Not specified",
-          Details: data.message,
-        }),
-      });
-
-      const result: unknown = await response.json().catch(() => null);
-      const successValue = (result as { success?: unknown } | null)?.success;
-      const resultMessage = (result as { message?: unknown } | null)?.message;
-      const succeeded = response.ok && successValue !== false && successValue !== "false";
-
-      if (!succeeded) {
-        throw new Error(
-          typeof resultMessage === "string" && resultMessage.trim()
-            ? resultMessage
-            : "The email service did not accept the inquiry. Please try again."
-        );
-      }
-
-      setSubmitState("success");
-    } catch (error) {
-      setSubmitError(
-        error instanceof Error && error.message.trim()
-          ? error.message
-          : "We could not send the inquiry. Please try again or use an email app."
-      );
-      setSubmitState("error");
-    }
+  const sendInquiry = () => {
+    window.location.href = emailUrl;
   };
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     if (submitState === "sending" || !validate()) return;
-    void sendInquiry();
+    sendInquiry();
   };
 
   const resetForm = () => {
@@ -185,21 +126,21 @@ export default function ContactForm() {
         >
           <span className="eyebrow mb-2">
             {submitState === "success"
-              ? "Inquiry Sent"
+              ? "Email Draft Ready"
               : submitState === "error"
                 ? "Delivery Issue"
                 : "Sending"}
           </span>
           <h3 className="font-heading text-xl font-bold text-[#242620] sm:text-2xl">
             {submitState === "success"
-              ? "Your inquiry has been sent"
+              ? "Your email draft is ready"
               : submitState === "error"
                 ? "We could not send the email"
                 : "Sending your inquiry..."}
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-[#666C73]">
             {submitState === "success"
-              ? "Our team has received your project details by email and will review them shortly."
+              ? "Your email app has been opened with the complete project details. Review and send the draft to reach our team."
               : submitState === "error"
                 ? "Your details are still here. Try again, send them from your email app, or continue on WhatsApp."
                 : "Please keep this page open while we send your details."}
@@ -413,7 +354,7 @@ export default function ContactForm() {
             {submitState === "sending" ? "Sending Inquiry..." : "Send Project Inquiry"}
           </button>
           <p className="mt-3 max-w-xl text-xs leading-relaxed text-[#666C73]">
-            Your details are sent to our team by email. We will not add your number to any list.
+            This opens a complete inquiry draft in your email app. You can send it directly or continue on WhatsApp.
           </p>
         </div>
       </form>
